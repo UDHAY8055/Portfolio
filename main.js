@@ -18,25 +18,13 @@ $("#email-btn").href = `mailto:${SITE.email}`;
 const pointer = { x: 0, y: 0 };
 addEventListener("pointermove", (e) => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = e.clientY / innerHeight - 0.5; });
 let portrait3d = null;
+let lastScrollY = scrollY, scrollVel = 0;
 if (SITE.heroImage) {
   $("#hero-img").src = SITE.heroImage;
   $("#hero-img").alt = `3D avatar of ${SITE.fullName || SITE.name}`;
   $(".hero-portrait").classList.add("is-image");
   $("#sheen").style.setProperty("--img", `url("${SITE.heroImage}")`);
   portrait3d = $("#portrait-3d");
-  // wink when the visitor starts scrolling (and now and then while they keep scrolling)
-  if (SITE.heroWink) {
-    $("#hero-wink").src = SITE.heroWink;
-    let lastWink = -1e9;
-    const doWink = () => {
-      const now = performance.now();
-      if (now - lastWink < 2600 || scrollY > innerHeight * 0.9) return;
-      lastWink = now;
-      portrait3d.classList.add("winking");
-      setTimeout(() => portrait3d.classList.remove("winking"), 520);
-    };
-    addEventListener("scroll", doWink, { passive: true });
-  } else $("#hero-wink").remove();
 } else {
   $("#portrait-3d").remove();
   $(".hero-portrait").classList.add("is-3d");
@@ -255,8 +243,12 @@ function frame() {
     layers.forEach((el) => { const d = +el.dataset.depth; el.style.transform = `translate3d(${-cmx * d * 50}px, ${-cmy * d * 24}px, 0)`; });
     side.forEach((el) => (el.style.transform = `translate3d(${cmx * 14}px, ${cmy * 8}px, 0)`));
     if (portrait3d) {
+      // look toward the cursor, and dip the head in the direction the page is scrolling
+      const dy = scrollY - lastScrollY; lastScrollY = scrollY;
+      scrollVel += (Math.max(-40, Math.min(40, dy)) - scrollVel) * 0.12;
+      const look = Math.max(-16, Math.min(16, scrollVel * 0.9));
       const fl = Math.sin(t * 1.1) * 6;
-      portrait3d.style.transform = `rotateY(${cmx * 22}deg) rotateX(${-cmy * 12}deg) translate3d(0, ${fl}px, 0)`;
+      portrait3d.style.transform = `translate3d(${cmx * 18}px, ${fl + look * 0.8}px, 0) rotateY(${cmx * 26}deg) rotateX(${-cmy * 12 + look}deg) rotateZ(${-cmx * 2.5}deg)`;
       portrait3d.style.setProperty("--lx", `${50 + cmx * 90}%`);
       portrait3d.style.setProperty("--ly", `${35 + cmy * 70}%`);
     }

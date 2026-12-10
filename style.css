@@ -83,8 +83,6 @@ i { font-style: normal; color: var(--red); }
 .hero-portrait.is-image { perspective: 1100px; height: 68vh; }
 .portrait-3d { position: relative; height: 100%; display: inline-block; transform-style: preserve-3d; will-change: transform; --lx: 50%; --ly: 35%; }
 .portrait-3d img { height: 100%; width: auto; display: block; }
-.portrait-3d .wink-img { position: absolute; left: 0; top: 0; opacity: 0; transition: opacity 60ms linear; }
-.portrait-3d.winking .wink-img { opacity: 1; }
 /* moving light across the avatar, clipped to its outline */
 .sheen {
   position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;

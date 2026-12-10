@@ -19,7 +19,6 @@ export const SITE = {
   // Hero: leave heroImage empty ("") to show the live 3D avatar built from AVATAR below.
   // To use a picture instead, set its path (transparent PNG/WebP works best).
   heroImage: "assets/avatar.webp", // your avatar, background removed. Set "" for the code-built 3D avatar
-  heroWink: "assets/avatar-wink.webp", // same avatar winking, shown briefly when visitors scroll
   resume: "", // add your CV as assets/resume.pdf and put that path here to show the Download CV button
 
   email: "udhayveer033@gmail.com",

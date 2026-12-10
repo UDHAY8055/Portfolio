@@ -17,11 +17,15 @@ if (SITE.resume) $("#resume-link").href = SITE.resume; else $("#resume-link").re
 $("#email-btn").href = `mailto:${SITE.email}`;
 const pointer = { x: 0, y: 0 };
 addEventListener("pointermove", (e) => { pointer.x = e.clientX / innerWidth - 0.5; pointer.y = e.clientY / innerHeight - 0.5; });
+let portrait3d = null;
 if (SITE.heroImage) {
   $("#hero-img").src = SITE.heroImage;
-  $("#hero-img").alt = `Portrait of ${SITE.name}`;
+  $("#hero-img").alt = `3D avatar of ${SITE.fullName || SITE.name}`;
+  $(".hero-portrait").classList.add("is-image");
+  $("#sheen").style.setProperty("--img", `url("${SITE.heroImage}")`);
+  portrait3d = $("#portrait-3d");
 } else {
-  $("#hero-img").remove();
+  $("#portrait-3d").remove();
   $(".hero-portrait").classList.add("is-3d");
   try { mountAvatar($(".hero-portrait"), AVATAR, pointer); } catch (err) { console.error(err); }
 }
@@ -237,6 +241,12 @@ function frame() {
   if (!reduceMotion) {
     layers.forEach((el) => { const d = +el.dataset.depth; el.style.transform = `translate3d(${-cmx * d * 50}px, ${-cmy * d * 24}px, 0)`; });
     side.forEach((el) => (el.style.transform = `translate3d(${cmx * 14}px, ${cmy * 8}px, 0)`));
+    if (portrait3d) {
+      const fl = Math.sin(t * 1.1) * 6;
+      portrait3d.style.transform = `rotateY(${cmx * 22}deg) rotateX(${-cmy * 12}deg) translate3d(0, ${fl}px, 0)`;
+      portrait3d.style.setProperty("--lx", `${50 + cmx * 90}%`);
+      portrait3d.style.setProperty("--ly", `${35 + cmy * 70}%`);
+    }
   }
 
   if (!reduceMotion) {

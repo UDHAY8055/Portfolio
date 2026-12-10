@@ -17,8 +17,8 @@ export const SITE = {
     "I build automations, bots and the web apps around them, turning slow manual work into systems that run themselves. I also evaluate and train AI models.",
 
   // Hero: leave heroImage empty ("") to show the live 3D avatar built from AVATAR below.
-  // To use a picture instead (a Memoji, an AI avatar, or assets/portrait.webp), set its path.
-  heroImage: "",
+  // To use a picture instead, set its path (transparent PNG/WebP works best).
+  heroImage: "assets/avatar.webp", // your avatar, background removed. Set "" for the code-built 3D avatar
   resume: "", // add your CV as assets/resume.pdf and put that path here to show the Download CV button
 
   email: "udhayveer033@gmail.com",

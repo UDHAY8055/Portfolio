@@ -18,7 +18,10 @@ export const SITE = {
 
   // Hero: leave heroImage empty ("") to show the live 3D avatar built from AVATAR below.
   // To use a picture instead, set its path (transparent PNG/WebP works best).
-  heroImage: "assets/avatar.webp", // your avatar, background removed. Set "" for the code-built 3D avatar
+  heroImage: "assets/avatar-base.webp", // your avatar, background removed, irises painted out (see heroEyes)
+  // Irises drawn on top so the eyes can follow the cursor. Positions are in avatar-base.webp pixels.
+  // To use a plain picture instead, set heroImage to it and heroEyes to null.
+  heroEyes: {"w": 900, "h": 825, "eyes": [{"src": "assets/avatar-iris-0.png", "x": 356.1, "y": 303.9, "w": 41, "h": 41, "cx": 373.5, "cy": 323.6, "rx": 36.0, "ry": 13.3}, {"src": "assets/avatar-iris-1.png", "x": 495.2, "y": 302.7, "w": 42, "h": 41, "cx": 517.3, "cy": 322.4, "rx": 37.1, "ry": 13.3}]},
   resume: "", // add your CV as assets/resume.pdf and put that path here to show the Download CV button
 
   email: "udhayveer033@gmail.com",

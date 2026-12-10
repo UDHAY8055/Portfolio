@@ -25,6 +25,7 @@ if (SITE.heroImage) {
   $(".hero-portrait").classList.add("is-image");
   $("#sheen").style.setProperty("--img", `url("${SITE.heroImage}")`);
   portrait3d = $("#portrait-3d");
+  if (SITE.heroEyes) startEyes(SITE.heroEyes); else $("#eyes").remove();
 } else {
   $("#portrait-3d").remove();
   $(".hero-portrait").classList.add("is-3d");
@@ -167,6 +168,41 @@ addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 40),
 
 /* Reveal on scroll */
 $$(".reveal").forEach((el) => el.classList.add("in"));
+
+/* ───────────── Eyes that follow the cursor ───────────── */
+function startEyes(cfg) {
+  const cv = $("#eyes"), ctx = cv.getContext("2d");
+  cv.width = cfg.w; cv.height = cfg.h;
+  const img = $("#hero-img");
+  const eyes = cfg.eyes.map((e) => { const im = new Image(); im.src = e.src; return { ...e, im, ox: 0, oy: 0 }; });
+  let cx = innerWidth / 2, cy = innerHeight / 2, lastY = scrollY, vel = 0, idleT = 0;
+  addEventListener("pointermove", (e) => { cx = e.clientX; cy = e.clientY; idleT = performance.now(); });
+  (function draw(now) {
+    requestAnimationFrame(draw);
+    const r = img.getBoundingClientRect();
+    if (r.bottom < 0 || r.width === 0) return;
+    const k = r.width / cfg.w;
+    vel += ((scrollY - lastY) - vel) * 0.15; lastY = scrollY;
+    ctx.clearRect(0, 0, cfg.w, cfg.h);
+    for (const e of eyes) {
+      if (!e.im.complete) continue;
+      const ex = r.left + e.cx * k, ey = r.top + e.cy * k;
+      let tx = Math.max(-1, Math.min(1, (cx - ex) / (innerWidth * 0.3)));
+      let ty = Math.max(-1, Math.min(1, (cy - ey) / (innerHeight * 0.4)));
+      ty = Math.max(-1, Math.min(1, ty + Math.max(-1, Math.min(1, vel / 18)))); // glance down while scrolling down
+      const maxX = (e.rx - e.w / 2) * 0.8, maxY = e.ry * 0.35;
+      e.ox += (tx * maxX - e.ox) * 0.18; e.oy += (ty * maxY - e.oy) * 0.18;
+      ctx.save();
+      ctx.beginPath(); ctx.ellipse(e.cx, e.cy, e.rx, e.ry, 0, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(e.im, e.x + e.ox, e.y + e.oy);
+      // upper-lid shadow over the iris
+      const g = ctx.createLinearGradient(0, e.cy - e.ry, 0, e.cy);
+      g.addColorStop(0, "rgba(40,20,14,0.45)"); g.addColorStop(1, "rgba(40,20,14,0)");
+      ctx.fillStyle = g; ctx.fillRect(e.cx - e.rx, e.cy - e.ry, e.rx * 2, e.ry);
+      ctx.restore();
+    }
+  })(performance.now());
+}
 
 /* ───────────── Built live by agents ───────────── */
 createBuilder();

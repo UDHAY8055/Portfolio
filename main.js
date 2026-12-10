@@ -24,6 +24,19 @@ if (SITE.heroImage) {
   $(".hero-portrait").classList.add("is-image");
   $("#sheen").style.setProperty("--img", `url("${SITE.heroImage}")`);
   portrait3d = $("#portrait-3d");
+  // wink when the visitor starts scrolling (and now and then while they keep scrolling)
+  if (SITE.heroWink) {
+    $("#hero-wink").src = SITE.heroWink;
+    let lastWink = -1e9;
+    const doWink = () => {
+      const now = performance.now();
+      if (now - lastWink < 2600 || scrollY > innerHeight * 0.9) return;
+      lastWink = now;
+      portrait3d.classList.add("winking");
+      setTimeout(() => portrait3d.classList.remove("winking"), 520);
+    };
+    addEventListener("scroll", doWink, { passive: true });
+  } else $("#hero-wink").remove();
 } else {
   $("#portrait-3d").remove();
   $(".hero-portrait").classList.add("is-3d");

@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FAF9F6;
+  --color-ink: #141414;
+  --color-muted: #5F5F5F;
+  --color-line: #E7E4DD;
+  --color-accent: #2F5D50;
+  --color-accent-dark: #234539;
+  --color-accent-light: #E6EFEB;
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #fff;
+}

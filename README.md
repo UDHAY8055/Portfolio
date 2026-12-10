@@ -1,6 +1,6 @@
 # Udhayveer Singh · Portfolio
 
-My personal portfolio: projects, experience, skills and contact.
+My personal portfolio: automation, bots and web projects, plus experience, skills and contact.
 
 - **Stack:** Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4
 - **Hosting:** Vercel (every push to `main` deploys)

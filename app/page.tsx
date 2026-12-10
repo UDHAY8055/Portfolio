@@ -13,7 +13,7 @@ export default function Home() {
         <h1 className="mt-6 font-serif text-5xl sm:text-7xl font-semibold tracking-tight leading-[1.02]">
           Hi, I&apos;m {ME.short}.
           <br />
-          <span className="text-accent">I build things that work.</span>
+          <span className="text-accent">I automate the boring stuff.</span>
         </h1>
         <p className="mt-6 max-w-2xl text-lg sm:text-xl text-muted leading-relaxed">{ME.intro}</p>
         <p className="mt-3 text-sm text-muted">📍 {ME.location}</p>
@@ -36,7 +36,7 @@ export default function Home() {
       {/* Projects */}
       <section id="projects" className="scroll-mt-20 border-t border-line">
         <div className="max-w-5xl mx-auto px-6 py-20">
-          <SectionTitle n="01" title="Projects" sub="Real products, built end to end and running live." />
+          <SectionTitle n="01" title="Projects" sub="Real products and automations, built end to end and running live." />
           <div className="grid gap-8">
             {PROJECTS.map((p) => (
               <article key={p.slug} className="group grid md:grid-cols-2 gap-0 overflow-hidden rounded-3xl border border-line bg-white">
@@ -89,7 +89,7 @@ export default function Home() {
               </article>
             ))}
             <div className="rounded-3xl border-2 border-dashed border-line p-8 text-center text-muted">
-              More projects on the way. Next up: a learning platform for schools.
+              More projects on the way: automation bots and workflow tools.
             </div>
           </div>
         </div>

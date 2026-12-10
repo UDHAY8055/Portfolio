@@ -4,14 +4,14 @@ export const ME = {
   name: "Udhayveer Singh",
   short: "Udhayveer",
   initials: "US",
-  role: "Full-stack developer · AI evaluation",
+  role: "Automation developer · AI evaluation",
   location: "Mohali, Punjab, India",
   intro:
-    "I build complete web products, from the database to the last pixel, and I spend my days evaluating and training AI models. I like turning a real-world problem into something people can actually use.",
+    "I build automations, bots and the web apps around them, turning slow manual work into systems that run themselves. I also evaluate and train AI models.",
   email: "udhayveer033@gmail.com",
   github: "https://github.com/UDHAY8055",
   linkedin: "https://www.linkedin.com/in/udhayveersingh-",
-  openTo: "Open to full-time roles: full-stack, forward deployed and AI engineering.",
+  openTo: "Open to full-time roles: automation engineering, forward deployed and AI roles.",
 };
 
 export type Project = {
@@ -158,6 +158,7 @@ export const EDUCATION = [
 export const SKILLS = [
   { group: "Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS"] },
   { group: "Backend & data", items: ["PostgreSQL", "Supabase", "SQL functions & triggers", "Row-level security", "REST APIs"] },
-  { group: "Tools & cloud", items: ["Git & GitHub", "Vercel", "Leaflet maps", "Cron jobs"] },
+  { group: "Automation", items: ["Scheduled jobs (cron)", "Webhooks", "Database triggers", "Email & WhatsApp alerts", "Edge functions"] },
+  { group: "Tools & cloud", items: ["Git & GitHub", "Vercel", "Leaflet maps"] },
   { group: "AI", items: ["LLM evaluation", "RLHF data", "Prompt & response rating", "Data annotation", "Python & ML basics"] },
 ];

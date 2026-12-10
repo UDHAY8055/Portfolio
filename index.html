@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udhayveer Singh · Automation developer & AI evaluation</title>
+  <meta name="description" content="Udhayveer Singh builds automations, bots and the web apps around them, and evaluates and trains AI models." />
+  <meta property="og:title" content="Udhayveer Singh · Automation developer & AI evaluation" />
+  <meta property="og:description" content="Automations, bots and web apps that turn slow manual work into systems that run themselves." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0a0a0b" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff3d1f'/%3E%3Ctext x='32' y='46' font-family='Arial' font-weight='900' font-size='38' text-anchor='middle' fill='%23fff'%3EU%3C/text%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body class="ly-booting">
+  <!-- Intro: agent cursors assemble the page -->
+  <div id="intro" aria-hidden="true">
+    <div class="intro-core"><span class="intro-logo">U</span></div>
+    <p class="intro-caption">assembling portfolio<span class="dots"></span></p>
+  </div>
+  <div id="agents" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#top" class="logo"><span data-bind="name"></span><i>.</i></a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#experience">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="status"><span class="dot"></span> Open to opportunities</span>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <canvas id="bg"></canvas>
+      <div class="hero-word layer" data-depth="0.25" aria-hidden="true">PORTFOLIO</div>
+      <div class="hero-portrait layer" data-depth="0.6">
+        <img id="hero-img" alt="Portrait" />
+      </div>
+
+      <div class="hero-left">
+        <p class="hello">Hi, I'm</p>
+        <h1 class="hero-name"><span data-bind="name"></span><i>.</i></h1>
+        <p class="hero-role"><span data-bind="role"></span><br /><span data-bind="roleLine2"></span></p>
+        <p class="hero-tagline" data-bind="tagline"></p>
+        <div class="cta">
+          <a href="#projects" class="btn">View projects</a>
+          <a id="resume-link" class="btn btn-ghost" target="_blank" rel="noopener">Download CV</a>
+        </div>
+      </div>
+
+      <ul class="hero-stats" id="stats"></ul>
+
+      <div class="marquee"><div class="marquee-track" id="marquee"></div></div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <div>
+          <p class="kicker reveal">01 / Selected projects</p>
+          <h2 class="headline reveal">Live on the web<i>.</i></h2>
+        </div>
+        <p class="section-note reveal">Real products running live. Open one and try it.</p>
+      </div>
+      <div class="filters reveal" id="filters" role="tablist"></div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- ABOUT + SKILLS -->
+    <section id="about" class="section">
+      <p class="kicker reveal">02 / About</p>
+      <div class="about">
+        <h2 class="headline reveal" id="about-headline"></h2>
+        <div class="about-text reveal" id="about-text"></div>
+      </div>
+      <div class="skills" id="skills"></div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section">
+      <p class="kicker reveal">03 / How I work</p>
+      <div class="section-head">
+        <h2 class="headline reveal">From draft<br />to live<i>.</i></h2>
+        <p class="section-note reveal">One screen, every decision. Drag the red handle to turn the grey wireframe into the finished product.</p>
+      </div>
+      <div class="compare" id="compare">
+        <div class="cmp-pane cmp-live" id="cmp-live"></div>
+        <div class="cmp-pane cmp-wire" id="cmp-wire"></div>
+        <div class="cmp-handle" id="cmp-handle"><span></span></div>
+        <div class="cmp-caption"><span>Drag to see the process</span><span>Wireframe → Live</span></div>
+      </div>
+      <ol class="process" id="process-list"></ol>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <p class="kicker reveal">04 / Journey</p>
+      <h2 class="headline reveal">Where I've been<i>.</i></h2>
+      <div class="journey">
+        <ol class="timeline" id="timeline"></ol>
+        <aside class="live-now">
+          <p class="kicker">Some highlights</p>
+          <h3 class="live-title">Live<i>.</i><br /><span>In use.</span></h3>
+          <ul id="live-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <div class="contact-left">
+        <p class="kicker reveal">05 / Contact</p>
+        <h2 class="headline big reveal">Let's build<br />what's next<i>.</i></h2>
+        <p class="section-note reveal">Open to full-time roles in automation engineering, forward deployed and AI. I usually reply within a day.</p>
+        <a id="email-btn" class="btn btn-lg reveal">Start a conversation →</a>
+      </div>
+      <div class="contact-right">
+        <ul class="contact-list" id="contact-list"></ul>
+        <div class="contact-card">
+          <div class="cc-top"><span>Udhayveer · Portfolio</span><button type="button" class="cc-replay-sm" data-replay>Replay</button></div>
+          <p class="cc-big">Built<br /><i>live.</i></p>
+          <button type="button" class="cc-play" data-replay aria-label="Replay the build animation">▶</button>
+          <p class="cc-note">This page is assembled by agents every time it loads.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="logo"><span data-bind="name"></span><i>.</i></span>
+    <span>© <span id="year"></span> · Built by hand with Three.js</span>
+  </footer>
+
+  <div class="ly-pill" id="ly-pill" aria-label="Build progress">
+    <span class="ly-dots"><b></b><b></b><b></b><b></b><b></b></span>
+    <span id="ly-agents">0 agents</span>
+    <span id="ly-count">0 / 0 layers</span>
+    <span class="ly-bar"><span id="ly-bar"></span></span>
+    <button type="button" id="ly-tour">Tour</button>
+    <button type="button" id="ly-speed">1×</button>
+    <button type="button" id="ly-replay" aria-label="Replay">↻</button>
+  </div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
